@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "link": "tasks.php",
+    "icon": "📋",
+    "title": "Биржа задач",
+    "description": "Выполняйте задания и зарабатывайте бонусы"
+  },
+  {
+    "id": 2,
+    "link": "challenges.php",
+    "icon": "🏆",
+    "title": "Челленджи",
+    "description": "Участвуйте в соревнованиях"
+  },
+  {
+    "id": 3,
+    "link": "wheel.php",
+    "icon": "🎡",
+    "title": "Колесо Фортуны",
+    "description": "Испытайте удачу"
+  },
+  {
+    "id": 4,
+    "link": "leaderboards.php",
+    "icon": "👑",
+    "title": "Лидерборды",
+    "description": "Смотрите рейтинги"
+  },
+  {
+    "id": 5,
+    "link": "admin.php",
+    "icon": "📝",
+    "title": "Опросники",
+    "description": "Зарабатывайте за опросы"
+  },
+  {
+    "id": 6,
+    "link": "empoloyees.php",
+    "icon": "👤",
+    "title": "Сотрудники",
+    "description": "Смотрите профили коллег"
+  },
+  {
+    "id": 7,
+    "link": "pomodoro.php",
+    "icon": "🍅",
+    "title": "Pomodoro Таймер",
+    "description": "Работайте продуктивно и без стресса"
+  },
+  {
+    "id": 8,
+    "link": "#",
+    "icon": "🔨",
+    "title": "Аукционы",
+    "description": "Последнее слово за вами"
+  }
+]

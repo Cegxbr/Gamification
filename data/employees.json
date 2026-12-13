@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "name": "Иван Иванов",
+    "role": "fullstack-developer",
+    "department": "development",
+    "badges_count": 1,
+    "avatar": "https://i.pinimg.com/736x/a6/f2/76/a6f276f8cb043ce5289a865ef46d5a22.jpg"
+  },
+  {
+    "id": 2,
+    "name": "Обычный пользователь",
+    "role": null,
+    "department": null,
+    "badges_count": 0,
+    "avatar": null
+  },
+  {
+    "id": 3,
+    "name": "Петров Павел Петрович",
+    "role": "Менеджер",
+    "department": "Продажи",
+    "badges_count": 0,
+    "avatar": null
+  }
+]

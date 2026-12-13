@@ -1,0 +1,15 @@
+{
+  "1": {
+    "id": 1,
+    "name": "Иван Иванов",
+    "birthdate": "2.02.2002",
+    "email": "ivan@example.com",
+    "telegram": "@ivan_dev",
+    "balance": 22735.76,
+    "total_earned": 70707.77,
+    "total_spent": 2196.00,
+    "about": "Frontend разработчик. Люблю геймификацию.",
+    "avatar": "https://i.pinimg.com/736x/a6/f2/76/a6f276f8cb043ce5289a865ef46d5a22.jpg",
+    "phone": "+7 (999) 99-99-99"
+  }
+}

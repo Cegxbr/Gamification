@@ -1,0 +1,4011 @@
+/* ==========================================================================
+   1. БАЗОВЫЙ СБРОС И ШРИФТЫ
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    color: #1a1a1a;
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ==========================================================================
+   2. САЙДБАР (Боковое меню)
+   ========================================================================== */
+.sidebar {
+    width: 33%;
+    max-width: 320px;
+    border-right: 1px solid #f0f0f0;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+/* Шапка сайдбара с профилем */
+.sidebar-header {
+    margin-bottom: 40px;
+    width: 100%;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.profile-img {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #eee;
+}
+
+.profile-info h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.profile-info p {
+    font-size: 14px;
+    color: #888;
+}
+
+/* Навигационное меню */
+.nav-menu {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+
+.nav-menu li a {
+    display: block;
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+    padding: 10px 15px;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+.nav-menu li a:hover {
+    background-color: #f9f9f9;
+}
+
+.nav-menu li a.active {
+    background-color: #f2f2f2;
+    font-weight: 500;
+    color: #ff3b30; /* Выделение цвета для активного пункта */
+}
+
+.nav-menu li a.logout {
+    color: #d32f2f;
+    margin-top: 10px;
+}
+
+/* Скрытие бургер-меню на десктопе */
+.burger-toggle {
+    display: none;
+}
+
+.burger-icon {
+    display: none;
+    font-size: 28px;
+    cursor: pointer;
+    user-select: none;
+    color: #333;
+}
+
+/* ==========================================================================
+   3. ОСНОВНОЙ КОНТЕНТ (Общие стили)
+   ========================================================================== */
+.main-content {
+    flex: 1;
+    padding: 40px 60px;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* Заголовки страниц */
+.balance-header,
+.form-header,
+.page-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #1a1a1a;
+}
+
+.page-title {
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+
+/* ==========================================================================
+   4. СТРАНИЦА: ЛИЧНЫЙ КАБИНЕТ (Баланс и форма)
+   ========================================================================== */
+/* Блок Баланса */
+.balance-cards {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.balance-card {
+    flex: 1;
+    min-width: 200px;
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.balance-card .title {
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+.balance-card .amount {
+    font-size: 24px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.amount::before {
+    content: '🪙'; /* Иконка перед суммой */
+    font-size: 18px;
+}
+
+.card-red { background-color: #ff3b30; color: white; }
+.card-grey { background-color: #e9e9e9; color: #1a1a1a; }
+.card-black { background-color: #000000; color: white; }
+
+/* Форма настроек */
+.form-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 16px;
+    color: #333;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #333;
+    outline: none;
+    transition: border-color 0.2s;
+    background-color: #fff;
+}
+
+.form-control:focus {
+    border-color: #999;
+}
+
+.form-control::placeholder {
+    color: #bbb;
+}
+
+/* Загрузка аватара */
+.avatar-upload-wrapper {
+    border: 1px dashed #ccc;
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+    background-color: #fafafa;
+    margin-bottom: 25px;
+}
+
+.avatar-preview {
+    width: 100px;
+    height: 100px;
+    border-radius: 12px;
+    object-fit: cover;
+    background-color: #eee;
+    margin-bottom: 5px;
+}
+
+.file-input-wrapper {
+    font-size: 14px;
+    color: #555;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 8px 12px;
+    cursor: pointer;
+    display: inline-block;
+    text-align: center;
+}
+
+input[type="file"] {
+    display: none; 
+}
+
+/* Кнопки */
+.btn-save {
+    background-color: #f2f2f2;
+    color: #333;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-bottom: 40px;
+    display: block;
+}
+
+.btn-save:hover {
+    background-color: #cfcfcf;
+}
+
+/* Блок Telegram */
+.telegram-box {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border: 1px solid #f0f0f0;
+    border-radius: 8px;
+    padding: 15px 20px;
+    flex-wrap: wrap;
+}
+
+.btn-telegram {
+    background-color: #f2f2f2;
+    color: #333;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.telegram-text {
+    font-size: 12px;
+    color: #888;
+    line-height: 1.4;
+    flex: 1;
+    min-width: 200px;
+}
+
+.telegram-text span {
+    color: #555;
+}
+
+/* ==========================================================================
+   5. СТРАНИЦА: АКТИВНОСТИ (Сетка карточек)
+   ========================================================================== */
+.activities-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.activity-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-top: 4px solid transparent; /* Место под цветную полоску */
+}
+
+.activity-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Чередование цветов верхней полоски */
+.activity-card:nth-child(4n+1), 
+.activity-card:nth-child(4n+3) {
+    border-top-color: #ff5a00; /* Оранжевый */
+}
+
+.activity-card:nth-child(4n+2), 
+.activity-card:nth-child(4n+4) {
+    border-top-color: #ffcc00; /* Желтый */
+}
+
+.icon-circle {
+    width: 100px; /* Увеличено по вашему запросу */
+    height: 100px;
+    background-color: #e6e6e6;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 36px;
+    margin-bottom: 20px;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.05); 
+}
+
+.activity-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ff2a00;
+    margin-bottom: 10px;
+    line-height: 1.2;
+}
+
+.activity-card p {
+    font-size: 12px;
+    color: #777;
+    line-height: 1.4;
+}
+
+
+/* ==========================================================================
+   6. АДАПТИВНОСТЬ (Медиазапросы)
+   ВАЖНО: Они всегда должны быть в конце файла!
+   ========================================================================== */
+
+/* --- Планшеты и небольшие ноутбуки --- */
+@media (max-width: 1100px) {
+    .activities-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .sidebar { 
+        width: 240px; 
+    }
+    .main-content { 
+        padding: 30px; 
+    }
+    .activities-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* --- Мобильные устройства (от 401px до 768px) --- */
+@media (max-width: 768px) {
+    body { 
+        flex-direction: column; 
+    }
+
+    .sidebar {
+        width: 100%;
+        max-width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #f0f0f0;
+        padding: 20px;
+    }
+
+    .sidebar-header {
+        margin-bottom: 20px;
+        display: flex;
+        justify-content: center; /* Профиль по центру */
+    }
+
+    .profile {
+        text-align: center;
+        flex-direction: column;
+    }
+
+    .nav-menu {
+        flex-direction: row; 
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
+    }
+
+    .nav-menu li a {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+
+    .nav-menu li a.logout { 
+        margin-top: 0; 
+    }
+
+    .main-content { 
+        padding: 20px 15px; 
+    }
+    
+    /* Перестройка блоков ЛК */
+    .balance-cards { flex-direction: column; }
+    .balance-card { min-width: 100%; }
+    .telegram-box { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .btn-telegram { width: 100%; }
+}
+
+/* --- Очень узкие экраны (400px и ниже) --- */
+@media (max-width: 400px) {
+    .sidebar {
+        padding: 15px;
+    }
+    
+    .main-content {
+        padding: 15px 10px;
+    }
+
+    .balance-header, 
+    .form-header,
+    .page-title {
+        font-size: 20px;
+    }
+
+    .form-group label {
+        font-size: 14px;
+    }
+
+    .avatar-upload-wrapper {
+        align-items: center;
+    }
+
+    .file-input-wrapper {
+        width: 100%;
+    }
+
+    .btn-save {
+        width: 100%;
+    }
+
+    /* --- ЛОГИКА БУРГЕР-МЕНЮ --- */
+    
+    /* Хедер: профиль слева, бургер справа */
+    .sidebar-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0;
+    }
+
+    .profile {
+        flex-direction: row;
+        text-align: left;
+    }
+
+    .profile-info h3 {
+        font-size: 16px;
+    }
+
+    /* Показываем иконку бургера */
+    .burger-icon {
+        display: block;
+    }
+
+    /* Скрываем меню по умолчанию */
+    .nav-menu {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        margin-top: 15px;
+        gap: 5px;
+    }
+
+    .nav-menu li a {
+        text-align: left;
+        padding: 12px;
+    }
+
+    /* Показываем меню при клике */
+    .burger-toggle:checked ~ .nav-menu {
+        display: flex;
+    }
+
+    /* --- Карточки активностей на мобильных --- */
+    .activities-grid { 
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 10px; 
+    }
+    
+    .activity-card { 
+        padding: 20px 10px;
+        text-decoration: none;
+        color: inherit;  
+    }
+
+    .icon-circle {
+        width: 70px; /* Уменьшаем для мобильных */
+        height: 70px;
+        font-size: 28px;
+        margin-bottom: 15px;
+    }
+
+    .activity-card h3 { 
+        font-size: 14px; 
+    }
+    
+    .activity-card p { 
+        font-size: 11px; 
+    }
+}
+/* ==========================================================================
+   7. СТРАНИЦА: БИРЖА ЗАДАЧ
+   ========================================================================== */
+
+/* --- Верхняя панель (Сортировка и кнопка) --- */
+.tasks-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.sort-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.sort-label {
+    font-size: 14px;
+    color: #777;
+}
+
+.sort-btn {
+    background-color: #ffffff;
+    color: #333;
+    border: 1px solid #e0e0e0;
+    padding: 8px 16px;
+    border-radius: 20px; /* Округлые кнопки */
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.sort-btn:hover {
+    background-color: #f9f9f9;
+}
+
+.sort-btn.active {
+    border-color: #ccc;
+    font-weight: 500;
+}
+
+.propose-btn {
+    background-color: #ff6b00; /* Оранжевый цвет */
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.propose-btn:hover {
+    background-color: #e65c00;
+}
+
+/* --- Сетка задач --- */
+.tasks-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 колонки */
+    gap: 20px;
+}
+
+/* --- Карточка задачи --- */
+.task-card {
+    background-color: #ffffff;
+    border: 1px solid #f0f0f0;
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.task-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+.task-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+    line-height: 1.3;
+}
+
+.task-bonus {
+    font-size: 14px;
+    font-weight: 700;
+    color: #ff6b00;
+    margin-bottom: 15px;
+}
+
+.task-desc {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    flex-grow: 1; /* Растягивает блок с описанием, прижимая кнопки вниз */
+    
+    /* Ограничение текста 3 строками (как на макете) */
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.task-more {
+    font-size: 12px;
+    color: #999;
+    text-decoration: none;
+    margin-bottom: 20px;
+    display: inline-block;
+    transition: color 0.2s;
+}
+
+.task-more:hover {
+    color: #666;
+}
+
+.take-task-btn {
+    background-color: transparent;
+    color: #1a1a1a;
+    border: 1px solid #ffcc00; /* Желтая рамка */
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s, border-color 0.2s;
+    width: 100%;
+}
+
+.take-task-btn:hover {
+    background-color: #fffcf0;
+    border-color: #ffb300;
+}
+
+/* --- Адаптивность для Биржи задач --- */
+@media (max-width: 1100px) {
+    .tasks-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 колонки на планшетах */
+    }
+}
+
+@media (max-width: 768px) {
+    .tasks-controls {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .propose-btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+@media (max-width: 500px) {
+    .tasks-grid {
+        grid-template-columns: 1fr; /* 1 колонка на мобильных */
+    }
+    
+    .sort-group {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .sort-btn {
+        flex: 1; /* Кнопки сортировки растягиваются на половину */
+        text-align: center;
+    }
+}
+
+/* ==========================================================================
+   8. СТРАНИЦА: ЧЕЛЛЕНДЖИ
+   ========================================================================== */
+
+/* Заголовки секций */
+.section-title-red {
+    color: #ff2a00;
+    font-size: 26px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.section-title-red.margin-top {
+    margin-top: 50px;
+}
+
+/* Общий стиль карточек челленджей */
+.challenge-card {
+    background-color: #ffffff;
+    border: 1px solid #f0f0f0;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+}
+
+/* --- Текущие челленджи --- */
+.current-challenge {
+    margin-bottom: 20px;
+}
+
+.challenge-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #ff2a00;
+    margin-bottom: 8px;
+}
+
+.challenge-desc {
+    font-size: 14px;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+/* Теги */
+.tags-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.tag {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.tag-blue {
+    background-color: #e3f2fd;
+    color: #1976d2;
+}
+
+.tag-orange {
+    background-color: #fff3e0;
+    color: #f57c00;
+}
+
+/* Дополнительная точка в теге (как на макете) */
+.tag-orange::before {
+    content: '•';
+    font-size: 16px;
+    line-height: 0;
+}
+
+/* Мета-информация */
+.challenge-meta {
+    font-size: 13px;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 25px;
+}
+
+.challenge-meta span {
+    font-weight: 700;
+}
+
+/* Блок прогресса */
+.progress-block {
+    margin-bottom: 25px;
+}
+
+.progress-label {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.progress-bar-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.progress-track {
+    flex-grow: 1;
+    height: 8px;
+    background-color: #f0f0f0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: #ff3b30;
+    width: 0%; /* Здесь меняется прогресс */
+}
+
+.progress-text {
+    font-size: 12px;
+    color: #888;
+    white-space: nowrap;
+}
+
+/* Кнопка запуска */
+.btn-start {
+    background-color: #ff2a00;
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: background 0.2s;
+}
+
+.btn-start:hover {
+    background-color: #e62600;
+}
+
+/* --- Завершенные челленджи --- */
+.completed-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.completed-challenge {
+    padding: 20px;
+}
+
+.completed-header {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.challenge-number {
+    font-size: 24px;
+    font-weight: 700;
+    color: #ff2a00;
+    line-height: 1;
+}
+
+.completed-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ff2a00;
+    line-height: 1.2;
+}
+
+.completed-challenge .challenge-desc {
+    margin-bottom: 15px;
+    font-size: 13px;
+    color: #555;
+}
+
+.completed-meta {
+    font-size: 12px;
+    color: #777;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.completed-meta span {
+    color: #333;
+    font-weight: 600;
+}
+
+/* --- Адаптивность для Челленджей --- */
+@media (max-width: 768px) {
+    .completed-grid {
+        grid-template-columns: 1fr; /* 1 колонка на планшетах и мобильных */
+    }
+    
+    .section-title-red {
+        font-size: 22px;
+    }
+
+    .progress-bar-wrapper {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+}
+
+@media (max-width: 400px) {
+    .challenge-card {
+        padding: 15px;
+    }
+    
+    .challenge-title {
+        font-size: 18px;
+    }
+    
+    .btn-start {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* ==========================================================================
+   9. СТРАНИЦА: ПОДРОБНОСТИ ЧЕЛЛЕНДЖА
+   ========================================================================== */
+
+/* Основной контейнер-карточка */
+.challenge-details-container {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    border: 1px solid #f0f0f0;
+    padding: 30px;
+    margin-top: 20px;
+}
+
+/* Заголовок челленджа */
+.challenge-details-header {
+    padding-bottom: 25px;
+    border-bottom: 1px solid #f0f0f0;
+    margin-bottom: 25px;
+}
+
+.challenge-details-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #ff2a00;
+    margin-bottom: 10px;
+}
+
+.challenge-details-desc {
+    font-size: 15px;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.header-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: #777;
+}
+
+/* Общие стили для секций */
+.details-section {
+    padding-bottom: 25px;
+    border-bottom: 1px solid #f0f0f0;
+    margin-bottom: 25px;
+}
+
+.details-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.section-title-icon {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #ff6b00;
+    margin-bottom: 20px;
+}
+
+.section-title-icon span {
+    font-size: 20px;
+}
+
+/* --- Блок Награды --- */
+.rewards-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.rewards-row {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.reward-card {
+    background-color: #f8f8f8;
+    border: 1px solid #eaeaea;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-size: 13px;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 250px;
+}
+
+.reward-icon {
+    font-size: 18px;
+}
+
+/* --- Блок Прогресс --- */
+.progress-header-text {
+    font-size: 14px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.progress-large-track {
+    position: relative;
+    height: 30px;
+    background-color: #f0f0f0;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.progress-large-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    background-color: #e0e0e0; /* Цвет заполнения */
+    width: 0%; /* Здесь задается прогресс */
+    z-index: 1;
+}
+
+.progress-large-text {
+    position: relative;
+    z-index: 2;
+    font-size: 12px;
+    color: #777;
+    font-weight: 500;
+}
+
+.progress-large-value {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    font-size: 13px;
+    color: #555;
+    font-weight: 600;
+}
+
+/* --- Блок Задания --- */
+.tasks-subtitle {
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 15px;
+}
+
+/* Горизонтальный скролл для карточек заданий */
+.tasks-scroll-wrapper {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding-bottom: 10px; /* Место для скроллбара */
+    scrollbar-width: thin;
+}
+
+.tasks-scroll-wrapper::-webkit-scrollbar {
+    height: 6px;
+}
+.tasks-scroll-wrapper::-webkit-scrollbar-thumb {
+    background-color: #ddd;
+    border-radius: 3px;
+}
+
+/* Мини-карточка задания */
+.task-mini-card {
+    min-width: 240px;
+    max-width: 260px;
+    background-color: #f8f8f8;
+    border: 1px solid #eaeaea;
+    border-radius: 10px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.task-mini-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #ff2a00;
+    margin-bottom: 10px;
+    line-height: 1.3;
+}
+
+.task-mini-desc {
+    font-size: 12px;
+    color: #555;
+    line-height: 1.4;
+    margin-bottom: 15px;
+    flex-grow: 1;
+    
+    /* Обрезка текста */
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.task-mini-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+}
+
+.task-bonus {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ff6b00;
+}
+
+.btn-execute {
+    background-color: #ff2a00;
+    color: #ffffff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: background 0.2s;
+}
+
+.btn-execute:hover {
+    background-color: #e62600;
+}
+
+/* Тег зеленый */
+.tag-green {
+    background-color: #4caf50;
+    color: #ffffff;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .challenge-details-container {
+        padding: 20px;
+    }
+    
+    .challenge-details-title {
+        font-size: 22px;
+    }
+    
+    .rewards-row {
+        flex-direction: column;
+    }
+    
+    .reward-card {
+        min-width: 100%;
+    }
+}
+
+@media (max-width: 400px) {
+    .challenge-details-container {
+        padding: 15px;
+    }
+
+    .challenge-details-title {
+        font-size: 20px;
+    }
+
+    .section-title-icon {
+        font-size: 16px;
+    }
+}
+/* ==========================================================================
+   10. СТРАНИЦА: КОЛЕСО ФОРТУНЫ
+   ========================================================================== */
+
+/* --- Шапка страницы --- */
+.wheel-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.wheel-page-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+
+.wheel-balance {
+    background-color: #ffffff;
+    border: 1px solid #f0f0f0;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    color: #777;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+}
+
+.wheel-balance span {
+    color: #ff6b00; /* Оранжевый цвет суммы */
+    font-weight: 700;
+    font-size: 16px;
+    margin-left: 5px;
+}
+
+/* --- Колесо --- */
+.wheel-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.wheel-container {
+    position: relative;
+    width: 340px;
+    height: 340px;
+    margin-bottom: 30px;
+}
+
+/* Стрелка-указатель */
+.wheel-pointer {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 20px solid transparent;
+    border-right: 20px solid transparent;
+    border-top: 35px solid #42b8d4; /* Голубой цвет как на макете */
+    z-index: 10;
+    filter: drop-shadow(0 4px 2px rgba(0,0,0,0.2));
+}
+
+/* Само колесо (сделано с помощью конического градиента) */
+.wheel {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: conic-gradient(
+        #6a5acd 0 22.5deg, 
+        #9b59b6 22.5deg 45deg, 
+        #00bcd4 45deg 67.5deg, 
+        #34495e 67.5deg 90deg,
+        #6a5acd 90deg 112.5deg, 
+        #9b59b6 112.5deg 135deg, 
+        #00bcd4 135deg 157.5deg, 
+        #f39c12 157.5deg 180deg,
+        #6a5acd 180deg 202.5deg, 
+        #9b59b6 202.5deg 225deg, 
+        #00bcd4 225deg 247.5deg, 
+        #34495e 247.5deg 270deg,
+        #6a5acd 270deg 292.5deg, 
+        #9b59b6 292.5deg 315deg, 
+        #00bcd4 315deg 337.5deg, 
+        #f39c12 337.5deg 360deg
+    );
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    position: relative;
+    border: 5px solid #fff;
+}
+
+/* Белый круг в центре колеса */
+.wheel::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+    background-color: #fff;
+    border-radius: 50%;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* --- Панель управления ставками --- */
+.bet-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.bet-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+.bet-options {
+    display: flex;
+    gap: 12px;
+}
+
+.bet-btn {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: none;
+    background-color: #8a7edb; /* Светло-фиолетовый */
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.bet-btn:hover {
+    background-color: #7569d1;
+    transform: scale(1.05);
+}
+
+.bet-btn.active {
+    background-color: #5c4fce;
+    box-shadow: 0 0 0 3px rgba(92, 79, 206, 0.3);
+}
+
+.spin-action-btn {
+    background-color: #5bc0de; /* Голубая кнопка */
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    box-shadow: 0 4px 15px rgba(91, 192, 222, 0.4);
+}
+
+.spin-action-btn:hover {
+    background-color: #46b8da;
+}
+
+/* --- Нижние панели (Призы и История) --- */
+.wheel-bottom-panels {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.wheel-panel {
+    background-color: #ffffff;
+    border: 1px solid #f0f0f0;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+}
+
+.panel-heading {
+    font-size: 16px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Сетка возможных призов */
+.prizes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.prize-box {
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.prize-box .multiplier {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.prize-box .desc {
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+/* Цвета призов */
+.prize-box.x0 { background-color: #7f8c8d; }
+.prize-box.x1 { background-color: #26c6da; }
+.prize-box.x2 { background-color: #ab47bc; }
+.prize-box.x5 { background-color: #ffa726; }
+
+/* История вращений */
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-height: 250px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.history-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.history-left {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.history-date {
+    font-size: 11px;
+    color: #999;
+}
+
+.history-stake {
+    font-size: 12px;
+    color: #777;
+}
+
+.history-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.history-result-text {
+    font-size: 12px;
+    color: #333;
+}
+
+.history-result-amount {
+    font-size: 14px;
+    font-weight: 700;
+    color: #4caf50; /* Зеленый для выигрыша */
+}
+
+.history-result-amount.lose {
+    color: #777;
+}
+
+/* --- Адаптивность --- */
+@media (max-width: 768px) {
+    .wheel-bottom-panels {
+        grid-template-columns: 1fr;
+    }
+    
+    .wheel-container {
+        width: 280px;
+        height: 280px;
+    }
+}
+
+@media (max-width: 400px) {
+    .wheel-page-title {
+        font-size: 20px;
+    }
+    
+    .wheel-balance {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .wheel-container {
+        width: 240px;
+        height: 240px;
+    }
+
+    .bet-btn {
+        width: 38px;
+        height: 38px;
+        font-size: 13px;
+    }
+
+    .prizes-grid {
+        gap: 10px;
+    }
+
+    .prize-box {
+        padding: 10px;
+    }
+}
+/* ==========================================================================
+   11. СТРАНИЦА: ЛИДЕРБОРДЫ (Выбор арены)
+   ========================================================================== */
+
+/* --- Шапка страницы --- */
+.leaderboard-page-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.leaderboard-main-title {
+    font-size: 32px;
+    font-weight: 800;
+    color: #1a1a1a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.leaderboard-subtitle {
+    font-size: 16px;
+    color: #555;
+}
+
+/* --- Сетка арен --- */
+.arena-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+/* --- Карточка арены --- */
+.arena-card {
+    background-color: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 16px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.arena-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+    border-color: #d0d0d0;
+}
+
+/* Верхняя часть карточки (Иконка и Тег) */
+.arena-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.arena-icon {
+    font-size: 32px;
+    /* Если используете SVG, то тут будут стили для него */
+}
+
+.arena-tag {
+    background-color: #ff2a00;
+    color: #ffffff;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Текстовая часть */
+.arena-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+}
+
+.arena-desc {
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 30px;
+    flex-grow: 1; /* Прижимает футер к низу */
+}
+
+/* Нижняя часть (Ссылка и стрелка) */
+.arena-footer {
+    border-top: 1px solid #f0f0f0;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.arena-link-text {
+    color: #ff2a00;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.arena-arrow {
+    color: #ff2a00;
+    font-size: 18px;
+    transition: transform 0.2s;
+}
+
+.arena-card:hover .arena-arrow {
+    transform: translateX(5px); /* Анимация стрелочки при наведении */
+}
+
+/* --- Адаптивность --- */
+@media (max-width: 768px) {
+    .arena-grid {
+        grid-template-columns: 1fr; /* 1 колонка на мобильных */
+    }
+    
+    .leaderboard-main-title {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 400px) {
+    .arena-card {
+        padding: 20px;
+    }
+    
+    .arena-title {
+        font-size: 18px;
+    }
+}
+/* ==========================================================================
+   12. СТРАНИЦА: ТОП ПО БОНУСАМ (Лидерборд)
+   ========================================================================== */
+
+/* Навигация назад */
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #555;
+    font-size: 14px;
+    margin-bottom: 25px;
+    transition: color 0.2s;
+}
+
+.back-link:hover {
+    color: #ff2a00;
+}
+
+/* Шапка страницы */
+.top-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.top-page-title {
+    font-size: 32px;
+    font-weight: 800;
+    color: #1a1a1a;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.top-page-tag {
+    background-color: #ff2a00;
+    color: #ffffff;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Основной контейнер рейтинга */
+.rating-container {
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    border: 1px solid #f0f0f0;
+    overflow: hidden; /* Чтобы градиент не вылезал за скругленные углы */
+    margin-bottom: 30px;
+}
+
+/* Градиентная плашка */
+.rating-header-bar {
+    background: linear-gradient(90deg, #ff6b00, #ff2a00); /* Оранжево-красный градиент */
+    color: #ffffff;
+    padding: 25px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.rating-header-title {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.rating-header-stats {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.rating-count-number {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 4px;
+}
+
+.rating-count-text {
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+/* Список пользователей */
+.rating-list {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Строка пользователя */
+.rating-item {
+    display: flex;
+    align-items: center;
+    padding: 20px 30px;
+    border-bottom: 1px solid #f5f5f5;
+    transition: background 0.2s;
+}
+
+.rating-item:hover {
+    background-color: #fafafa;
+}
+
+.rating-item:last-child {
+    border-bottom: none;
+}
+
+/* Медали (Рейтинг) */
+.rank-icon {
+    font-size: 24px;
+    width: 40px;
+    flex-shrink: 0;
+}
+
+/* Аватар */
+.user-avatar {
+    width: 45px;
+    height: 45px;
+    background-color: #f0f0f0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-right: 15px;
+    flex-shrink: 0;
+}
+
+/* Информация о пользователе */
+.user-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.user-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+
+.user-id {
+    font-size: 12px;
+    color: #888;
+}
+
+/* Баллы */
+.user-score {
+    font-size: 18px;
+    font-weight: 800;
+    color: #e63946; /* Красный цвет */
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Маленькая иконка монеты/балла */
+.user-score::after {
+    content: '🪙'; 
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* --- Адаптивность --- */
+@media (max-width: 768px) {
+    .top-page-title {
+        font-size: 26px;
+    }
+    
+    .rating-header-bar {
+        padding: 20px;
+    }
+    
+    .rating-item {
+        padding: 15px 20px;
+    }
+    
+    .user-score {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 400px) {
+    .top-page-title {
+        font-size: 20px;
+    }
+
+    .top-page-tag {
+        width: 100%;
+        text-align: center;
+    }
+
+    .rating-header-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .rating-header-stats {
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .rating-item {
+        padding: 15px 10px;
+    }
+
+    .rank-icon {
+        width: 30px;
+        font-size: 20px;
+    }
+
+    .user-avatar {
+        width: 35px;
+        height: 35px;
+        font-size: 18px;
+        margin-right: 10px;
+    }
+
+    .user-name {
+        font-size: 13px;
+    }
+
+    .user-score {
+        font-size: 14px;
+    }
+}
+/* ==========================================================================
+   13. СТРАНИЦА: СПИСОК СОТРУДНИКОВ
+   ========================================================================== */
+
+.employees-page-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: #1a1a1a;
+    margin-bottom: 30px;
+}
+
+/* Контейнер для списка карточек */
+.employees-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Расстояние между карточками */
+}
+
+/* Карточка сотрудника */
+.employee-card {
+    background-color: #ffffff;
+    border: 1px solid #f0f0f0;
+    border-radius: 16px;
+    padding: 20px 25px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.employee-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+}
+
+/* Аватар */
+.emp-avatar {
+    width: 55px;
+    height: 55px;
+    background-color: #eaeaea;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    margin-right: 20px;
+    flex-shrink: 0;
+    color: #f5b041; /* Желтоватый цвет иконки пользователя */
+}
+
+/* Информация о сотруднике */
+.emp-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex-grow: 1; /* Занимает всё свободное пространство */
+}
+
+.emp-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+
+.emp-role {
+    font-size: 13px;
+    color: #777;
+}
+
+.emp-dept {
+    font-size: 12px;
+    color: #b0b0b0;
+}
+
+/* Блок с бейджами */
+.emp-badges {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto; /* Прижимает блок к правому краю */
+    padding-left: 15px;
+}
+
+/* Иконка бейджа (для тех, у кого он есть) */
+.badge-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+.badge-count {
+    font-size: 13px;
+    font-weight: 600;
+    color: #f39c12; /* Оранжевый цвет */
+}
+
+/* Текст для тех, у кого нет бейджей */
+.no-badges {
+    font-size: 13px;
+    font-style: italic;
+    color: #d0d0d0;
+}
+
+/* --- Адаптивность --- */
+@media (max-width: 600px) {
+    .employees-page-title {
+        font-size: 24px;
+    }
+    
+    .employee-card {
+        padding: 15px;
+    }
+
+    .emp-avatar {
+        width: 45px;
+        height: 45px;
+        font-size: 20px;
+        margin-right: 15px;
+    }
+
+    .emp-name {
+        font-size: 14px;
+    }
+
+    .emp-role, .emp-dept {
+        font-size: 11px;
+    }
+
+    .badge-count, .no-badges {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 400px) {
+    /* На очень узких экранах переносим бейджи под информацию */
+    .employee-card {
+        flex-wrap: wrap;
+    }
+    
+    .emp-badges {
+        width: 100%;
+        margin-left: 60px; /* Выравниваем под текстом */
+        margin-top: 10px;
+        padding-left: 0;
+    }
+}
+/* ==========================================================================
+   14. СТРАНИЦА: ПУБЛИЧНЫЙ ПРОФИЛЬ / ЛИЧНЫЙ КАБИНЕТ
+   ========================================================================== */
+
+/* Сетка макета */
+.profile-layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+/* --- ЛЕВАЯ КОЛОНКА (Карточка пользователя) --- */
+.profile-sidebar-card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    border: 1px solid #f0f0f0;
+}
+
+.profile-avatar-large {
+    width: 120px;
+    height: 120px;
+    background-color: #f0f0f0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+    color: #f5b041; /* Желтоватый цвет */
+    margin-bottom: 25px;
+}
+
+.profile-name {
+    font-size: 22px;
+    font-weight: 800;
+    color: #1a1a1a;
+    margin-bottom: 10px;
+}
+
+.profile-birthdate {
+    font-size: 14px;
+    color: #555;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 25px;
+}
+
+/* Градиентная кнопка */
+.btn-give-badge {
+    background: linear-gradient(90deg, #ff6b00, #ff2a00);
+    color: #ffffff;
+    border: none;
+    padding: 14px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 30px;
+    transition: opacity 0.2s, transform 0.1s;
+    box-shadow: 0 4px 15px rgba(255, 107, 0, 0.3);
+}
+
+.btn-give-badge:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.profile-divider {
+    height: 1px;
+    background-color: #f0f0f0;
+    margin-bottom: 20px;
+}
+
+.profile-about-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.profile-about-text {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.4;
+}
+
+/* --- ПРАВАЯ КОЛОНКА --- */
+.profile-main {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* Общий стиль карточек справа */
+.right-section-card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 25px 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    border: 1px solid #f0f0f0;
+}
+
+.section-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+
+.section-count {
+    font-size: 13px;
+    color: #999;
+}
+
+/* Фильтры (Таблетки) */
+.filter-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.filter-btn {
+    background-color: #ffffff;
+    color: #333;
+    border: 1px solid #e0e0e0;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.filter-btn:hover {
+    background-color: #f9f9f9;
+}
+
+.filter-btn.active {
+    background-color: #ff2a00;
+    color: #ffffff;
+    border-color: #ff2a00;
+}
+
+/* Сетка бейджей */
+.badges-grid {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* Контейнер одного бейджа */
+.badge-item-wrapper {
+    position: relative;
+    width: 80px;
+    height: 100px;
+    border-radius: 10px;
+    /* Эффект рамки со свечением как на макете */
+    border: 2px solid #ff6b00;
+    box-shadow: 0 0 15px rgba(255, 107, 0, 0.4);
+    padding: 4px;
+    background-color: #fff;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.badge-item-wrapper:hover {
+    transform: scale(1.05);
+}
+
+.badge-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* Оранжевая точка уведомления */
+.badge-notification-dot {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    width: 14px;
+    height: 14px;
+    background-color: #ffcc00;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    z-index: 2;
+}
+
+/* Список последних активностей */
+.activities-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.activity-list-item {
+    padding: 15px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.activity-list-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.activity-item-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 5px;
+}
+
+.activity-item-status {
+    font-size: 13px;
+    color: #ff6b00; /* Оранжевый статус */
+}
+
+/* --- Адаптивность --- */
+@media (max-width: 900px) {
+    .profile-layout {
+        grid-template-columns: 1fr; /* В одну колонку на планшетах */
+    }
+    
+    .profile-sidebar-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    
+    .profile-birthdate {
+        justify-content: center;
+    }
+    
+    .profile-divider {
+        width: 100%;
+    }
+}
+
+@media (max-width: 400px) {
+    .profile-sidebar-card {
+        padding: 20px;
+    }
+    
+    .profile-avatar-large {
+        width: 90px;
+        height: 90px;
+        font-size: 45px;
+    }
+    
+    .right-section-card {
+        padding: 15px;
+    }
+
+    .filter-tabs {
+        flex-wrap: wrap;
+    }
+    
+    .filter-btn {
+        flex: 1;
+        text-align: center;
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+}
+/* ==========================================================================
+   15. СТРАНИЦА: POMODORO ТАЙМЕР
+   ========================================================================== */
+
+/* Основной контейнер */
+.pomodoro-wrapper {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Верхняя карточка с таймером (белая) */
+.pomodoro-main-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 40px 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    text-align: center;
+    border: 1px solid #f0f0f0;
+}
+
+.pomodoro-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: #ff2a00; /* Красный цвет */
+    margin-bottom: 15px;
+}
+
+.pomodoro-subtitle {
+    font-size: 12px;
+    color: #777;
+    line-height: 1.4;
+    margin-bottom: 40px;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Круг таймера */
+.timer-circle {
+    width: 160px;
+    height: 160px;
+    border: 5px solid #ff2a00;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 20px auto;
+}
+
+.timer-display {
+    font-size: 42px;
+    font-weight: 700;
+    color: #000000;
+    font-family: monospace; /* Чтобы цифры не "прыгали" */
+}
+
+.timer-status {
+    font-size: 14px;
+    color: #ff2a00;
+    margin-bottom: 25px;
+}
+
+/* Кнопки управления */
+.timer-controls {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.btn-timer {
+    background-color: #ff2a00;
+    color: #ffffff;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-timer:hover {
+    background-color: #e62600;
+}
+
+.timer-cycles {
+    font-size: 12px;
+    color: #777;
+}
+
+/* Нижняя часть (Настройки и Статистика) */
+.pomodoro-bottom-section {
+    background-color: #f7f7f7; /* Светло-серый фон как на макете */
+    border-radius: 12px;
+    padding: 30px;
+    border: 1px solid #eaeaea;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.pomodoro-section-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #ff2a00;
+    margin-bottom: 20px;
+}
+
+/* Список настроек */
+.settings-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: #333;
+}
+
+.setting-input-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.setting-input-group input {
+    width: 50px;
+    padding: 4px 8px;
+    border: 1px solid #d0d0d0;
+    border-radius: 4px;
+    font-size: 13px;
+    text-align: center;
+    background-color: #ffffff;
+    outline: none;
+}
+
+.setting-input-group span {
+    color: #777;
+    font-size: 12px;
+}
+
+/* Статистика */
+.stats-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 13px;
+    color: #333;
+}
+
+/* --- Адаптивность --- */
+@media (max-width: 768px) {
+    .pomodoro-main-card {
+        padding: 30px 20px;
+    }
+}
+
+@media (max-width: 400px) {
+    .pomodoro-title {
+        font-size: 22px;
+    }
+
+    .timer-circle {
+        width: 140px;
+        height: 140px;
+    }
+
+    .timer-display {
+        font-size: 36px;
+    }
+
+    .timer-controls {
+        flex-wrap: wrap; /* Кнопки переносятся, если не влезают */
+    }
+
+    .btn-timer {
+        flex: 1;
+        text-align: center;
+    }
+    
+    .pomodoro-bottom-section {
+        padding: 20px;
+    }
+}
+/* ==========================================================================
+   16. СТРАНИЦА: АДАПТАЦИОННЫЙ КВЕСТ (WELCOME)
+   ========================================================================== */
+
+.quest-page-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    padding-top: 20px;
+}
+
+/* Заголовок */
+.quest-main-title {
+    font-size: 32px;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 30px;
+    color: #000;
+}
+
+/* Вступительный блок */
+.quest-intro-box {
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 20px 25px;
+    border-left: 4px solid #ff2a00; /* Красная полоса */
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.04);
+    margin-bottom: 40px;
+    font-size: 14px;
+    color: #333;
+    line-height: 1.5;
+}
+
+/* Таймлайн */
+.quest-timeline {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* Шаг квеста (строка) */
+.quest-step {
+    display: flex;
+    gap: 20px;
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.quest-step:last-child {
+    margin-bottom: 0;
+}
+
+/* Линия, соединяющая шаги */
+.quest-step::before {
+    content: '';
+    position: absolute;
+    left: 19px; /* Центр маркера (40px / 2 = 20, минус 1px для линии) */
+    top: 40px;
+    bottom: -20px; /* Тянется до следующего элемента */
+    width: 2px;
+    background-color: #e0e0e0; /* Серый цвет по умолчанию */
+    z-index: 1;
+}
+
+/* Желтая линия для пройденных/активных шагов */
+.quest-step.completed::before,
+.quest-step.active::before {
+    background-color: #ffc107; 
+}
+
+.quest-step:last-child::before {
+    display: none;
+}
+
+/* Круглый маркер с цифрой */
+.step-marker {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #ffc107; /* Желтый */
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    z-index: 2;
+    position: relative;
+}
+
+/* Маркер для неактивных шагов */
+.quest-step.inactive .step-marker {
+    background-color: #e0e0e0;
+    color: #fff;
+}
+
+/* Маркер для текущего шага (светло-желтый) */
+.quest-step.active .step-marker {
+    background-color: #ffe082;
+    color: #333;
+}
+
+/* Карточка контента шага */
+.step-content {
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 20px;
+    flex-grow: 1;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    border-left: 3px solid transparent; /* Место под цветную полосу */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* Желтая полоса у пройденных/активных */
+.quest-step.completed .step-content,
+.quest-step.active .step-content {
+    border-left-color: #ffc107;
+}
+
+/* Стили текста */
+.step-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+}
+
+.step-bonus {
+    font-size: 13px;
+    color: #777;
+}
+
+/* Кнопка "Начать задание" */
+.btn-start-quest {
+    background-color: #f2f2f2;
+    color: #333;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: background 0.2s;
+}
+
+.btn-start-quest:hover {
+    background-color: #e0e0e0;
+}
+
+/* Стили для неактивных (заблокированных) шагов */
+.quest-step.inactive .step-content {
+    background-color: #fafafa;
+    box-shadow: none;
+    border: 1px solid #f0f0f0;
+    border-left: 3px solid transparent;
+}
+
+.quest-step.inactive .step-title {
+    color: #a0a0a0;
+}
+
+.quest-step.inactive .step-bonus {
+    color: #b0b0b0;
+}
+
+/* --- Адаптивность --- */
+@media (max-width: 600px) {
+    .quest-main-title {
+        font-size: 26px;
+    }
+    
+    .quest-intro-box {
+        padding: 15px;
+        font-size: 13px;
+    }
+
+    .quest-step {
+        gap: 15px;
+    }
+
+    .step-marker {
+        width: 34px;
+        height: 34px;
+        font-size: 14px;
+    }
+
+    .quest-step::before {
+        left: 16px; /* Центр маркера 34px */
+    }
+
+    .step-title {
+        font-size: 16px;
+    }
+    
+    .step-content {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 400px) {
+    .quest-main-title {
+        font-size: 22px;
+    }
+    
+    .quest-page-wrapper::before {
+        display: none; /* Прячем декор на узких экранах */
+    }
+
+    .quest-step {
+        gap: 10px;
+    }
+
+    .step-marker {
+        width: 30px;
+        height: 30px;
+        font-size: 12px;
+    }
+
+    .quest-step::before {
+        left: 14px;
+    }
+
+    .btn-start-quest {
+        width: 100%;
+        text-align: center;
+    }
+}
+/* ==========================================================================
+   17. СТРАНИЦА: КАТАЛОГ (ПОКУПКИ)
+   ========================================================================== */
+
+/* Шапка каталога */
+.catalog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+/* Логотип "Каталог" */
+.catalog-title {
+    font-size: 36px;
+    font-weight: 800;
+    color: #1a1a1a;
+    display: flex;
+    align-items: center;
+    letter-spacing: -0.5px;
+}
+
+/* Стилизация буквы "г" в красном квадрате */
+.logo-box {
+    background-color: #ff2a00;
+    color: #ffffff;
+    padding: 0px 8px 4px 8px;
+    border-radius: 6px;
+    margin-left: 2px;
+    display: inline-block;
+    line-height: 1;
+}
+
+/* --- Выпадающее меню "Категории" --- */
+.dropdown-wrapper {
+    position: relative;
+    margin-top: 10px;
+}
+
+.dropdown-btn {
+    background: transparent;
+    border: none;
+    font-size: 16px;
+    color: #333;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: #ffffff;
+    border: 1px solid #f0f0f0;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    list-style: none;
+    padding: 10px 0;
+    min-width: 220px;
+    z-index: 10;
+    display: none; /* Скрыто по умолчанию */
+}
+
+/* Показываем меню при наведении на обертку */
+.dropdown-wrapper:hover .dropdown-menu {
+    display: block;
+}
+
+.dropdown-menu li a {
+    display: block;
+    padding: 8px 20px;
+    color: #333;
+    text-decoration: none;
+    font-size: 13px;
+    text-align: right;
+    transition: background 0.2s, color 0.2s;
+}
+
+.dropdown-menu li a:hover {
+    background-color: #f9f9f9;
+    color: #ff2a00;
+}
+
+/* --- Секция с карточками --- */
+.catalog-section-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 25px;
+}
+
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+/* Карточка товара */
+.catalog-card {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease;
+}
+
+.catalog-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Изображение */
+.card-image-wrapper {
+    width: 100%;
+    aspect-ratio: 4 / 5; /* Пропорции как на макете */
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 15px;
+    background-color: #f0f0f0;
+}
+
+.card-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.catalog-card:hover .card-image-wrapper img {
+    transform: scale(1.03);
+}
+
+/* Заголовок карточки */
+.card-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: #1a1a1a;
+    margin-bottom: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; /* Обрезает текст многоточием */
+}
+
+/* Футер карточки (Цена и стрелка) */
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-price {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    color: #666;
+}
+
+/* Желтая монетка */
+.coin-icon {
+    width: 14px;
+    height: 14px;
+    background-color: #ffc107;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.card-arrow {
+    font-size: 20px;
+    color: #999;
+    transition: color 0.2s, transform 0.2s;
+}
+
+.catalog-card:hover .card-arrow {
+    color: #333;
+    transform: translateX(3px);
+}
+
+/* Кнопка "Смотреть ещё" */
+.catalog-more-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 0 auto;
+    background: transparent;
+    border: none;
+    font-size: 14px;
+    color: #555;
+    cursor: pointer;
+    padding: 10px;
+    transition: color 0.2s;
+}
+
+.catalog-more-btn:hover {
+    color: #000;
+}
+
+/* --- Адаптивность --- */
+@media (max-width: 900px) {
+    .catalog-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 колонки на планшетах */
+        gap: 20px;
+    }
+}
+
+@media (max-width: 500px) {
+    .catalog-title {
+        font-size: 28px;
+    }
+    
+    .catalog-grid {
+        grid-template-columns: 1fr; /* 1 колонка на мобильных */
+        gap: 25px;
+    }
+
+    .dropdown-wrapper {
+        position: static; /* Меню откроется на всю ширину */
+    }
+    
+    .dropdown-menu {
+        top: 100%;
+        right: 0;
+        left: 0;
+        width: 100%;
+        text-align: left;
+    }
+
+    .dropdown-menu li a {
+        text-align: left;
+    }
+    
+    .card-title {
+        font-size: 15px;
+    }
+}
+/* ==========================================================================
+   18. СТРАНИЦА: КОРЗИНА
+   ========================================================================== */
+
+/* Заголовок с красным маркером */
+.cart-page-title {
+    font-size: 36px;
+    font-weight: 800;
+    color: #1a1a1a;
+    margin-bottom: 30px;
+    display: inline-block;
+}
+
+.cart-page-title .highlight {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+}
+
+.cart-page-title .highlight::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: -4px;
+    right: -4px;
+    bottom: 4px;
+    background-color: #ff2a00;
+    transform: skewX(-20deg); /* Наклон маркера */
+    z-index: -1;
+}
+
+/* Сетка макета (Левая часть с товаром, правая с заказом) */
+.cart-layout {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 30px;
+    align-items: start;
+}
+
+/* --- ЛЕВАЯ КОЛОНКА: КАРТОЧКА ТОВАРА --- */
+.cart-item-card {
+    background-color: #ffffff;
+    border: 1px solid #f0f0f0;
+    border-radius: 16px;
+    padding: 25px;
+    display: flex;
+    gap: 20px;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+}
+
+/* Изображение товара */
+.cart-item-img-wrapper {
+    width: 120px;
+    height: 140px;
+    background-color: #f4f4f4;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.cart-item-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Информация о товаре */
+.cart-item-info {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding-right: 30px; /* Место под иконку удаления */
+}
+
+.item-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 12px;
+}
+
+.item-meta {
+    font-size: 14px;
+    color: #333;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.item-meta span {
+    font-weight: 600;
+}
+
+.item-qty-text {
+    font-size: 14px;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.item-qty-text span {
+    font-weight: 600;
+}
+
+.item-price {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Иконка монетки */
+.coin-icon {
+    width: 18px;
+    height: 18px;
+    background-color: #ffcc00;
+    border-radius: 50%;
+    display: inline-block;
+    position: relative;
+}
+
+.coin-icon::after {
+    content: '•';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #d4a000;
+    font-size: 18px;
+    line-height: 1;
+}
+
+/* Иконка удаления (Корзина) */
+.btn-delete {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    background: transparent;
+    border: none;
+    color: #ff2a00;
+    font-size: 22px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.btn-delete:hover {
+    transform: scale(1.1);
+}
+
+/* Блок управления количеством (справа снизу) */
+.qty-controls {
+    position: absolute;
+    bottom: 25px;
+    right: 25px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background-color: #f0f0f0;
+    border-radius: 25px;
+    padding: 8px 18px;
+}
+
+.qty-btn {
+    background: transparent;
+    border: none;
+    font-size: 20px;
+    color: #333;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s;
+}
+
+.qty-btn:hover {
+    color: #000;
+}
+
+.qty-value {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a1a1a;
+    min-width: 15px;
+    text-align: center;
+}
+
+/* --- ПРАВАЯ КОЛОНКА: ОФОРМЛЕНИЕ --- */
+.order-summary-card {
+    background-color: #ffffff;
+    border: 1px solid #f0f0f0;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+}
+
+.summary-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 20px;
+}
+
+.comment-input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #333;
+    outline: none;
+    margin-bottom: 30px;
+    transition: border-color 0.2s;
+}
+
+.comment-input::placeholder {
+    color: #aaa;
+}
+
+.comment-input:focus {
+    border-color: #999;
+}
+
+/* Итоговая сумма */
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #f0f0f0;
+    margin-bottom: 20px;
+}
+
+.total-label {
+    font-size: 16px;
+    color: #777;
+}
+
+.total-amount {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1a1a1a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Кнопка оформления */
+.btn-checkout {
+    width: 100%;
+    background-color: #000000;
+    color: #ffffff;
+    border: none;
+    padding: 16px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.btn-checkout:hover {
+    background-color: #222;
+    transform: translateY(-1px);
+}
+
+/* --- Адаптивность --- */
+@media (max-width: 900px) {
+    .cart-layout {
+        grid-template-columns: 1fr; /* Правая колонка падает вниз */
+    }
+}
+
+@media (max-width: 500px) {
+    .cart-page-title {
+        font-size: 28px;
+    }
+
+    .cart-item-card {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .cart-item-img-wrapper {
+        width: 100%;
+        height: 200px;
+    }
+
+    .cart-item-info {
+        padding-right: 0;
+    }
+
+    .btn-delete {
+        top: 20px;
+        right: 20px;
+    }
+
+    .qty-controls {
+        position: static;
+        margin-top: 20px;
+        align-self: flex-start;
+    }
+
+    .order-summary-card {
+        padding: 20px;
+    }
+}
+/* ==========================================================================
+   ГЛАВНАЯ СТРАНИЦА САЙТА (ЛЕНДИНГ)
+   ========================================================================== */
+
+/* --- ПЕРЕМЕННЫЕ ЦВЕТОВ (Управляются через админку) --- */
+:root {
+    --brand-primary: #ff2a00;   /* Основной красный/оранжевый */
+    --brand-gradient: linear-gradient(90deg, #ff2a00, #ff9900);
+    --brand-dark: #1a1a1a;
+    --brand-gray: #f4f5f7;
+    --text-muted: #777;
+    --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body.home-page {
+    background-color: #ffffff;
+    display: block; /* Отключаем flex из общего сайдбара */
+    font-family: var(--font-main);
+    color: var(--brand-dark);
+    margin: 0;
+    padding: 0;
+}
+
+/* --- ШАПКА САЙТА (Header) --- */
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    border-bottom: 1px solid #eaeaea;
+    background-color: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: var(--brand-dark);
+    text-decoration: none;
+}
+
+.main-nav {
+    display: flex;
+    gap: 20px;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.main-nav a:hover {
+    color: var(--brand-primary);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    background-color: var(--brand-gray);
+    border-radius: 20px;
+    padding: 8px 15px;
+    width: 250px;
+}
+
+.search-bar input {
+    border: none;
+    background: transparent;
+    outline: none;
+    width: 100%;
+    font-size: 13px;
+}
+
+.header-icons a {
+    text-decoration: none;
+    font-size: 20px;
+    color: #333;
+    position: relative;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -5px;
+    right: -8px;
+    background-color: var(--brand-primary);
+    color: white;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 2px 5px;
+    border-radius: 10px;
+}
+
+/* --- HERO-БЛОК --- */
+.hero-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 60px 40px;
+    background-color: var(--brand-gray);
+    gap: 40px;
+}
+
+.hero-text {
+    flex: 1;
+    max-width: 500px;
+}
+
+.hero-text h1 {
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero-text p {
+    font-size: 16px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-primary, .btn-secondary {
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-primary {
+    background-color: var(--brand-primary);
+    color: white;
+    border: none;
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+}
+
+.btn-secondary {
+    background-color: white;
+    color: var(--brand-dark);
+    border: 1px solid #ccc;
+}
+
+.btn-secondary:hover {
+    border-color: var(--brand-dark);
+}
+
+.hero-image {
+    flex: 1;
+    height: 400px;
+    background-color: #ddd;
+    border-radius: 16px;
+    /* В реальности здесь будет <img> */
+}
+
+/* --- БЕГУЩАЯ СТРОКА (Marquee) --- */
+.marquee {
+    background: var(--brand-gradient);
+    color: white;
+    padding: 12px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.marquee-content {
+    display: inline-block;
+    animation: marquee 20s linear infinite;
+}
+
+@keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* --- ПРОМО-БЛОКИ --- */
+.promo-section {
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.promo-block {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.promo-block.reverse {
+    flex-direction: row-reverse;
+}
+
+.promo-text {
+    flex: 1;
+}
+
+.promo-text h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.promo-text p {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.promo-image {
+    flex: 1;
+    height: 300px;
+    background-color: var(--brand-gray);
+    border-radius: 12px;
+}
+
+/* --- БЛОК ПРАВИЛ --- */
+.rules-section {
+    padding: 60px 40px;
+    background-color: #fff;
+}
+
+.rules-title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 40px;
+}
+
+.rules-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.rule-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.rule-item {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.rule-number {
+    background-color: var(--brand-primary);
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.rule-text {
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.rules-image {
+    height: 350px;
+    background-color: var(--brand-dark); /* Темный блок как в скелете */
+    border-radius: 12px;
+}
+
+/* --- КАТАЛОГ (3 карточки) --- */
+.home-catalog-section {
+    padding: 60px 40px;
+    background-color: var(--brand-gray);
+}
+
+.section-header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.section-header-flex h2 {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.home-catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+/* Стили карточек переиспользуем из каталога (catalog-card) */
+/* Добавляем только ограничение по картинке */
+.home-catalog-grid .card-image-wrapper {
+    aspect-ratio: 1 / 1;
+}
+
+.btn-more-center {
+    display: block;
+    margin: 0 auto;
+    background: transparent;
+    border: 1px solid #ccc;
+    padding: 10px 30px;
+    border-radius: 20px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-more-center:hover {
+    background: var(--brand-dark);
+    color: white;
+}
+
+/* --- БЛОГ (2 поста) --- */
+.blog-section {
+    padding: 60px 40px;
+}
+
+.blog-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.blog-post {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.blog-image {
+    width: 100%;
+    height: 250px;
+    background-color: #ddd;
+    border-radius: 12px;
+}
+
+.blog-date {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.blog-title {
+    font-size: 20px;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--brand-dark);
+}
+
+.blog-title:hover {
+    color: var(--brand-primary);
+}
+
+/* --- ФОРМА ОБРАТНОЙ СВЯЗИ --- */
+.feedback-section {
+    padding: 60px 40px;
+    background-color: var(--brand-dark); /* Темный фон для контраста */
+    color: white;
+    text-align: center;
+}
+
+.feedback-section h2 {
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+
+.feedback-form {
+    max-width: 500px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.feedback-form input,
+.feedback-form textarea {
+    width: 100%;
+    padding: 15px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.feedback-form textarea {
+    height: 100px;
+    resize: none;
+}
+
+/* --- ФУТЕР --- */
+.site-footer {
+    background-color: #000000;
+    color: #a0a0a0;
+    padding: 60px 40px 20px 40px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-logo {
+    font-size: 24px;
+    font-weight: 900;
+    color: white;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.footer-desc {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.footer-col h4 {
+    color: white;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer-col ul li a {
+    color: #a0a0a0;
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.2s;
+}
+
+.footer-col ul li a:hover {
+    color: white;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #333;
+    font-size: 12px;
+}
+
+/* --- АДАПТИВНОСТЬ ЛЕНДИНГА --- */
+@media (max-width: 900px) {
+    .hero-section,
+    .promo-block {
+        flex-direction: column;
+    }
+    .promo-block.reverse {
+        flex-direction: column;
+    }
+    .rules-grid {
+        grid-template-columns: 1fr;
+    }
+    .home-catalog-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .blog-grid {
+        grid-template-columns: 1fr;
+    }
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .search-bar {
+        display: none; /* Прячем поиск на планшетах */
+    }
+}
+
+@media (max-width: 500px) {
+    .site-header {
+        padding: 15px 20px;
+    }
+    .main-nav {
+        display: none; /* В реальном проекте здесь нужно бургер-меню */
+    }
+    .hero-text h1 {
+        font-size: 32px;
+    }
+    .promo-section, .rules-section, .home-catalog-section, .blog-section {
+        padding: 40px 20px;
+    }
+    .home-catalog-grid {
+        grid-template-columns: 1fr;
+    }
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+    .hero-buttons {
+        flex-direction: column;
+    }
+}
+/* ==========================================================================
+   19. СТРАНИЦА: АДМИН-ПАНЕЛЬ (КАРТОЧКИ ТОВАРОВ)
+   ========================================================================== */
+
+/* Настройки для страницы админки, если сайдбар должен быть чуть шире */
+body.admin-page .sidebar {
+    width: 280px;
+    max-width: 280px;
+}
+
+body.admin-page .main-content {
+    background-color: #f9f9f9; /* Легкий серый фон для рабочей зоны */
+    padding: 40px;
+}
+
+/* Шапка рабочей зоны */
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.admin-page-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: #1a1a1a;
+}
+
+.btn-create {
+    background-color: #f2f2f2;
+    color: #333;
+    border: 1px solid #e0e0e0;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.btn-create:hover {
+    background-color: #e6e6e6;
+    border-color: #ccc;
+}
+
+/* Контейнер списка */
+.admin-list-container {
+    background-color: #ffffff;
+    border: 1px solid #f0f0f0;
+    border-radius: 8px;
+    padding: 0 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+}
+
+/* Строка списка */
+.admin-list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.admin-list-item:last-child {
+    border-bottom: none;
+}
+
+.item-name {
+    font-size: 14px;
+    color: #333;
+    font-weight: 400;
+}
+
+/* Блок кнопок действий */
+.item-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.action-btn {
+    background-color: #f5f5f5;
+    color: #333;
+    border: 1px solid #e0e0e0;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.action-btn:hover {
+    background-color: #e0e0e0;
+}
+
+/* Специфичный стиль для кнопки "Удалить", если нужно выделить (по макету они одинаковые) */
+/* .action-btn.delete:hover { color: red; border-color: red; } */
+
+/* --- Адаптивность Админки --- */
+@media (max-width: 768px) {
+    body.admin-page .main-content {
+        padding: 20px 15px;
+    }
+
+    .admin-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .btn-create {
+        width: 100%;
+    }
+
+    .admin-list-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .item-actions {
+        width: 100%;
+    }
+
+    .action-btn {
+        flex: 1; /* Кнопки растягиваются на половину ширины */
+        text-align: center;
+    }
+}

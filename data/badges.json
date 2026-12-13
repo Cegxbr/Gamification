@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "status": "earned",
+    "image": "https://via.placeholder.com/100/8B5A2B/FFFFFF?text=ДОСТИЖЕНИЕ",
+    "has_notification": true
+  },
+  {
+    "id": 2,
+    "status": "purchased",
+    "image": "https://via.placeholder.com/100/DAA520/FFFFFF?text=КУПЛЕНО",
+    "has_notification": false
+  }
+]

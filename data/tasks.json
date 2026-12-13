@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "title": "Цифровой детокс",
+    "desc": "Проведите 24 часа без социальных сетей.",
+    "reward": 1500,
+    "type": "public",
+    "assigned_to": null,
+    "status": "available"
+  },
+  {
+    "id": 2,
+    "title": "Детектив Тайм-менеджмента",
+    "desc": "Составьте план на неделю и следуйте ему.",
+    "reward": 2000,
+    "type": "public",
+    "assigned_to": null,
+    "status": "available"
+  },
+  {
+    "id": 3,
+    "title": "Эстафета знаний",
+    "desc": "Проведите обучающий митап для коллег.",
+    "reward": 3000,
+    "type": "public",
+    "assigned_to": null,
+    "status": "available"
+  },
+  {
+    "id": 4,
+    "title": "Здоровый заряд",
+    "desc": "Наденьте дневник питания, завершите его в 10:00.",
+    "reward": 1500,
+    "type": "public",
+    "assigned_to": null,
+    "status": "available"
+  },
+  {
+    "id": 5,
+    "title": "Кофе-брейк с пользой",
+    "desc": "Познакомьтесь с коллегой из другого отдела.",
+    "reward": 1000,
+    "type": "public",
+    "assigned_to": null,
+    "status": "available"
+  }
+]
